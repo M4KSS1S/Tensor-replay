@@ -1,0 +1,163 @@
+{
+  "source": {
+    "repository": "https://github.com/latent-to/subnet-template",
+    "commit": "65002ae62164b3577ff81da4c23dede3358d5965",
+    "validator": "validator.py#L115-L185",
+    "validator_blob_sha": "5c2182f7accbb90b5454b7e5d1533acfa852460c",
+    "protocol": "protocol.py",
+    "adapter": "scoring.py",
+    "alpha": 0.1
+  },
+  "cases": [
+    {
+      "name": "all_missing",
+      "dummy_input": 7,
+      "uids": [
+        10,
+        11,
+        12
+      ],
+      "outputs": [
+        null,
+        null,
+        null
+      ],
+      "previous_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "records": [
+        {
+          "uid": 10,
+          "input": 7,
+          "output": null,
+          "baseline_score": 0,
+          "moving_score": 0.0,
+          "weight": 0.0
+        },
+        {
+          "uid": 11,
+          "input": 7,
+          "output": null,
+          "baseline_score": 0,
+          "moving_score": 0.0,
+          "weight": 0.0
+        },
+        {
+          "uid": 12,
+          "input": 7,
+          "output": null,
+          "baseline_score": 0,
+          "moving_score": 0.0,
+          "weight": 0.0
+        }
+      ],
+      "next_scores": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "mixed_responses",
+      "dummy_input": 7,
+      "uids": [
+        10,
+        11,
+        12
+      ],
+      "outputs": [
+        14,
+        8,
+        null
+      ],
+      "previous_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "records": [
+        {
+          "uid": 10,
+          "input": 7,
+          "output": 14,
+          "baseline_score": 1,
+          "moving_score": 0.1,
+          "weight": 1.0
+        },
+        {
+          "uid": 11,
+          "input": 7,
+          "output": 8,
+          "baseline_score": 0,
+          "moving_score": 0.0,
+          "weight": 0.0
+        },
+        {
+          "uid": 12,
+          "input": 7,
+          "output": null,
+          "baseline_score": 0,
+          "moving_score": 0.0,
+          "weight": 0.0
+        }
+      ],
+      "next_scores": [
+        0.1,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "moving_average_carryover",
+      "dummy_input": 9,
+      "uids": [
+        10,
+        11,
+        12
+      ],
+      "outputs": [
+        0,
+        18,
+        18
+      ],
+      "previous_scores": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "records": [
+        {
+          "uid": 10,
+          "input": 9,
+          "output": 0,
+          "baseline_score": 0,
+          "moving_score": 0.09000000000000001,
+          "weight": 0.3103448275862069
+        },
+        {
+          "uid": 11,
+          "input": 9,
+          "output": 18,
+          "baseline_score": 1,
+          "moving_score": 0.1,
+          "weight": 0.3448275862068965
+        },
+        {
+          "uid": 12,
+          "input": 9,
+          "output": 18,
+          "baseline_score": 1,
+          "moving_score": 0.1,
+          "weight": 0.3448275862068965
+        }
+      ],
+      "next_scores": [
+        0.09000000000000001,
+        0.1,
+        0.1
+      ]
+    }
+  ]
+}
